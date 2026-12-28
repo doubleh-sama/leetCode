@@ -1,15 +1,22 @@
-#include "../../common.hpp"
+#include "../../cases.hpp"
 #include "solution.hpp"
 
 int main() {
-    auto run = [](vector<int> nums, int target) {
-        const auto original = nums;
-        auto ans = Solution().twoSum(nums, target);
-        auto valid = [&](int i) { return i >= 0 && i < static_cast<int>(original.size()); };
-        return ans.size() == 2 && valid(ans[0]) && valid(ans[1]) && ans[0] != ans[1] &&
-               static_cast<long long>(original[ans[0]]) + original[ans[1]] == target;
+    lc::Suite suite;
+    using Indices = vector<int>;
+    auto canonical = [](Indices v) {
+        std::sort(v.begin(), v.end());
+        return v;
     };
-    check(run({2, 7, 11, 15}, 9), "sample");
-    check(run({3, 3}, 6), "duplicates");
-    check(run({8, -1, 2, -5}, -6), "negative");
+    auto run = [&](const string& name, vector<int> nums,
+                   int target, const Indices& expected) {
+        auto input = lc::show(nums) + ", target=" + to_string(target);
+        auto solve = [&] { return Solution().twoSum(nums, target); };
+        suite.test(name, input, expected, solve, canonical);
+    };
+    run("sample", {2, 7, 11, 15}, 9, {0, 1});
+    run("duplicates", {3, 3}, 6, {0, 1});
+    run("negative", {8, -1, 2, -5}, -6, {1, 3});
+    run("skip first", {3, 2, 4}, 6, {1, 2});
+    return suite.finish();
 }

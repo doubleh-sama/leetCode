@@ -1,16 +1,29 @@
 # LeetCode · C++23
 
-双击上一级的 LeetCode.cmd 打开工程。在 CLion 的 Terminal 中执行下面的命令。
+## 每天一小时
+
+| 快捷键 | CLion 工具 → LeetCode | 用途 |
+|---|---|---|
+| Ctrl + Alt + 1 | LC1 Open | 输入题号。已有题目直接打开，不覆盖。|
+| Ctrl + Alt + 2 | LC2 Test | 根据当前 solution.hpp 或 test.cpp 识别题号，只编译这题，限时 5 秒。|
+| Ctrl + Alt + 3 | LC3 Switch | 打开同一题的测试或解法。|
+| Ctrl + Alt + 4 | LC4 Copy | 复制当前题的 solution.hpp 全文，自己到网页提交。|
+| Ctrl + Alt + 5 | LC5 Focus | 把调试目标 lc_focus 指向当前题，不执行代码。|
+| Ctrl + Alt + 6 | LC6 Plan | 打开原来的本地练习手册，计时、选题和复盘。|
+
+打开题目或执行单题测试也会同步 lc_focus。单纯切换已打开的标签不会改变调试题号。手动换题后先按 Ctrl + Alt + 5，确认顶部选择 Debug 和 lc_focus，再按 Shift + F9 调试，Shift + F10 运行。也能按 Alt + Shift + F9 直接选单题目标。
+
+第 1、49、56、3、54 题有空函数和测试。第 2235 题是已完成的演示。其他题先粘贴力扣的 C++ 类定义，再在 test.cpp 中填样例。空实现测试失败是预期行为。测试里的微秒数据仅供参考，和网页判题耗时不可直接比较。
+
+用 Ctrl + Alt + L 格式化当前文件，Ctrl + Shift + F12 收起或恢复工具窗口。IDE 选用 JetBrains Mono 16、微软雅黑后备和 One Dark Vivid。快捷键配置基于 Windows 默认方案，工具只在本机此工程中工作。其他项目建议切回默认键位方案。
+
+## 终端备用命令
 
 ```powershell
-.\lc.cmd test 2235
-.\lc.cmd new 1
-.\lc.cmd test 1
+.\lc.cmd open 49
+.\lc.cmd test 49
+.\lc.cmd focus 49
+.\lc.cmd copy 49
 ```
 
-- 2235 是已完成的演示，打开 problems/lc2235/solution.hpp 在 return 行打断点，选 lc2235 调试。
-- 第 1 题生成两数之和的空实现和三组测试。写好前测试会失败，属于预期。
-- 其他题用 new 加题号创建空模板。将力扣的 C++ 类定义贴到 solution.hpp，按题面替换 test.cpp 的占位检查。例如第 217 题可写 `vector<int> a{1, 2, 1}; check(Solution().containsDuplicate(a), "duplicate");`。如未出现目标，请点 Reload CMake Project。
-- 每题独立编译，test 命令只运行指定题目。common.hpp 提供本地头文件、ListNode、TreeNode 和 check。设计题可自行替换类名和测试入口。
-- 只复制 solution.hpp 全文到力扣网页提交。不会自动登录、上传题目或同步提交记录。
-- Windows GCC 与网站评测环境有差异。运行时间、内存、平台预置接口及最终结果以网页为准。
+只提交 solution.hpp。common.hpp 提供本地常用头文件、ListNode 与 TreeNode，cases.hpp 负责跑样例。新增题目后如果单题目标尚未显示，可用 Reload CMake Project。全量 CTest 会包含未完成的题目。默认用 Debug，性能检查可选择 Release。
