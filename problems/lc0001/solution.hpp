@@ -1,7 +1,13 @@
 class Solution {
 public:
     vector<int> twoSum(vector<int>& nums, int target) {
-        // TODO
+        unordered_map<int, int> map {};
+        for (int i = 0; i < nums.size(); ++i) {
+            if (map.find(nums[i]) != map.end()) {
+                return {i, map.find(nums[i])->second};
+            }
+            map.emplace(target - nums[i], i);
+        }
         return {};
     }
 };
