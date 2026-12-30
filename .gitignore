@@ -8,3 +8,6 @@ out/
 __pycache__/
 CMakeUserPresets.json
 .env
+.local/
+练习记录-*.json
+练习记录-*.md

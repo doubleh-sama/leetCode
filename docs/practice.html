@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C++ · 12 周练习手册</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5f0;color:#172e30;font:15px/1.65 "Microsoft YaHei",sans-serif}main{max-width:1100px;margin:auto;padding:36px 24px}header,nav,.line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}small,.muted,footer{color:#496464;font-size:13px}b,a{color:#006755}a{text-underline-offset:4px}h1,h2,p{margin:0}h1{font-size:clamp(24px,4vw,34px);letter-spacing:1px}h2{font-size:21px}button,input,select{color:inherit;font:inherit;background:white;border:1px solid #cddad5;border-radius:7px;padding:7px 10px;max-width:100%;min-width:0}button,select{cursor:pointer}button:hover,button[aria-current=true]{background:#105b51;color:white}button:disabled{opacity:.45}nav{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin:18px 0}nav button{font:bold 15px/1.5 Consolas,monospace;padding:8px 0}section{padding:22px;background:#fff;border:1px solid #dee5de;border-radius:14px}aside{background:#113c3a;color:white;padding:20px 24px;margin-top:22px;border-radius:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}aside strong{display:block;font-size:21px;color:#c3efbe}aside p{font-size:14px;color:#e1efeb}aside button{background:transparent;border-color:#68938f}#clock{font:600 30px Consolas,monospace;letter-spacing:1px}.entry{display:grid;grid-template-columns:minmax(185px,1.5fr) 130px 83px 83px minmax(135px,1fr);gap:10px;align-items:center;padding:12px 0;border-top:1px solid #e4ebe6}label{font-size:12px;color:#526961;display:grid;gap:4px}input,select{font-size:14px;width:100%;color:#183034}.activity{font-weight:600;line-height:1.5}.activity small{display:block;font-weight:400}.hint{margin:10px 0 18px}.meta{font-size:13px;color:#b6e3d5}footer{margin:18px 0}footer p{margin:6px 0}#save{font-size:13px}#stats{font-weight:bold;color:#006755}summary{cursor:pointer}details{margin:14px 0} @media(max-width:850px){.entry{grid-template-columns:1.5fr 1fr 1fr}.activity,.note{grid-column:1/-1}nav{grid-template-columns:repeat(6,1fr)}main{padding:20px 12px}section{padding:14px}}@media print{aside,button,nav{display:none}section{padding:0;border:0}.entry{break-inside:avoid}}
+</style>
+<main>
+<header><div><small>C++　/　12 周练习计划</small><h1>算法与编程练习</h1></div><div><div id="stats"></div><small id="save">记录只保存在本机浏览器</small></div></header>
+<aside><div><strong>一小时，练一次完整解题</strong><p>5 分钟读题　·　30 分钟独立写　·　15 分钟自测排错　·　10 分钟复盘</p><div class="meta" id="phase">先打开题目，再开始计时。切换到 CLion 也会继续计时。</div></div><div class="line"><span id="clock">60:00</span><button id="go">开始</button><button id="reset">重置计时</button></div></aside>
+<nav aria-label="选择周次" id="weeks"></nav>
+<section>
+<div class="line"><h2 id="title"></h2><span class="muted" id="rate"></span></div>
+<p class="hint muted" id="focus"></p>
+<div id="rows"></div>
+<details><summary>如何判断下周该练什么？</summary>
+<p>“有思路”填从读题到能说清算法所用的分钟数，“通过”填从读题到首次通过的总分钟数。没有通过就留空，备注写下卡点。借助提示的题单独记，重做不改首次结果。</p>
+<p>每周第 3 天闭卷重写前两题中更费时的那题，第 6 天挑第 4、5 天里最不稳的一题重写。第 7 天独立连做 50 分钟，最后 10 分钟复盘。遇到加班，按顺序顺延。</p>
+<p>连续两周每周至少 4 道新题能独立在 45 分钟内通过，就逐步把目标收紧到 35 分钟。若一周只有 0～2 道达标，先拿两次新题时间补错题。不看题解重写后能讲清原因再往前走。</p>
+</details>
+<div class="line"><span class="muted">60 道公开练习题，每周 5 道新题、2 次重做。</span>
+<div class="line">
+<button id="export">导出 Markdown</button>
+<button id="backup">备份 JSON</button>
+<button id="restore">导入 JSON</button>
+<input type="file" id="file" accept=".json,application/json" hidden>
+</div></div>
+<p class="muted" role="status" id="feedback"></p>
+</section>
+<footer><p>力扣的 C++ 编辑区通常只填题目要求的类或函数。首次练习可用第 1 题熟悉运行、提交和失败用例。在仓库根目录运行 <code>.\lc.cmd open 1</code> 即可打开第 1 题。</p>
+<p>本手册使用公开练习题。每天一小时，分段计时只用于练习。</p>
+<p>更换浏览器、移动文件或换电脑前，先在原页面备份 JSON，再到新页面导入。备份包含所在周次、全部练习结果、用时和备注，不含倒计时、代码或力扣账号。Markdown 仅供阅读。</p>
+<p>导入会替换当前记录，建议先备份。文件仅在本机处理，请将备份保存在仓库外，避免分享私人备注。</p></footer>
+</main>
+<script>
+const raw=`摸底与平台适应|先记录独立想到方法和最终通过分别花了几分钟。第一题用来熟悉力扣 C++ 提交流程。
+1 两数之和 two-sum
+49 字母异位词分组 group-anagrams
+56 合并区间 merge-intervals
+3 无重复字符的最长子串 longest-substring-without-repeating-characters
+54 螺旋矩阵 spiral-matrix
+字符串与规则模拟|先写下状态和边界条件，再开始编码。测一下只有一项的输入。
+20 有效的括号 valid-parentheses
+71 简化路径 simplify-path
+165 比较版本号 compare-version-numbers
+8 字符串转换整数（atoi） string-to-integer-atoi
+59 螺旋矩阵 II spiral-matrix-ii
+双指针与窗口|写出指针移动的条件，说明移动为什么不会漏解。
+167 两数之和 II two-sum-ii-input-array-is-sorted
+209 长度最小的子数组 minimum-size-subarray-sum
+438 找到字符串中所有字母异位词 find-all-anagrams-in-a-string
+15 三数之和 3sum
+11 盛最多水的容器 container-with-most-water
+前缀和与计数|先明确数组下标含义。对比有负数和全为正数时的处理方式。
+303 区域和检索（数组不可变） range-sum-query-immutable
+560 和为 K 的子数组 subarray-sum-equals-k
+974 和可被 K 整除的子数组 subarray-sums-divisible-by-k
+238 除自身以外数组的乘积 product-of-array-except-self
+525 连续数组 contiguous-array
+排序、区间与贪心|手写一个会让直觉策略失败的反例。看清端点相等时的规则。
+179 最大数 largest-number
+57 插入区间 insert-interval
+435 无重叠区间 non-overlapping-intervals
+452 用最少数量的箭引爆气球 minimum-number-of-arrows-to-burst-balloons
+55 跳跃游戏 jump-game
+二分与答案范围|先写下搜索区间和终止条件。验证极小值、极大值及无解情形。
+704 二分查找 binary-search
+34 在排序数组中查找元素的第一个和最后一个位置 find-first-and-last-position-of-element-in-sorted-array
+33 搜索旋转排序数组 search-in-rotated-sorted-array
+875 爱吃香蕉的珂珂 koko-eating-bananas
+1011 在 D 天内送达包裹的能力 capacity-to-ship-packages-within-d-days
+数据结构与接口实现|按操作序列手工演算。检查同一元素反复出现或被更新时的状态。
+155 最小栈 min-stack
+347 前 K 个高频元素 top-k-frequent-elements
+739 每日温度 daily-temperatures
+146 LRU 缓存 lru-cache
+394 字符串解码 decode-string
+网格搜索|说明何时标记已访问，逐层检查队列。尝试只有一行的网格。
+200 岛屿数量 number-of-islands
+695 岛屿的最大面积 max-area-of-island
+994 腐烂的橘子 rotting-oranges
+542 01 矩阵 01-matrix
+1091 二进制矩阵中的最短路径 shortest-path-in-binary-matrix
+图与依赖关系|先画节点和边。想清楚边的方向，检查环和不连通情况。
+547 省份数量 number-of-provinces
+207 课程表 course-schedule
+210 课程表 II course-schedule-ii
+743 网络延迟时间 network-delay-time
+684 冗余连接 redundant-connection
+递归与回溯|画两层搜索树，写明返回时需要恢复哪些状态。
+78 子集 subsets
+46 全排列 permutations
+39 组合总和 combination-sum
+40 组合总和 II combination-sum-ii
+79 单词搜索 word-search
+动态规划|先用一句话定义状态，再写初值和转移。用小输入手动核对。
+198 打家劫舍 house-robber
+64 最小路径和 minimum-path-sum
+322 零钱兑换 coin-change
+300 最长递增子序列 longest-increasing-subsequence
+139 单词拆分 word-break
+陌生题限时检验|隐藏题型，按首次见题记录成绩。把实际表现和第一周对比，下一轮只补最拖时间的环节。
+128 最长连续序列 longest-consecutive-sequence
+134 加油站 gas-station
+735 小行星碰撞 asteroid-collision
+721 账户合并 accounts-merge
+621 任务调度器 task-scheduler`.split('\n');
+const plan=Array.from({length:12},(_,i)=>{
+ const [topic,focus]=raw[i*6].split('|');
+ const q=raw.slice(i*6+1,i*6+6).map(s=>{const parts=s.split(' ');return {id:parts.shift(),url:parts.pop(),name:parts.join(' ')}});
+ return {topic,focus,days:[q[0],q[1],{name:'重写前两题中较慢的一题'},q[2],q[3],{name:'重写第 4、5 天中的薄弱题'},q[4]]};
+});
+const el=id=>document.getElementById(id),key='practice-cpp-2027-v1',states=['未开始','独立通过','提示后通过','未通过'];
+let data={},week=0,blockSave=false;
+// Version 1 wraps the original {week, data} without changing its storage format.
+function validateProgress(obj,fromFile){
+ const record=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+ const keys=(v,list)=>record(v)&&Object.keys(v).every(k=>list.includes(k));
+ if(!keys(obj,fromFile?['version','week','data']:['week','data'])||
+    (fromFile&&obj.version!==1)||!Number.isInteger(obj.week)||!plan[obj.week]||
+    !record(obj.data)||Object.keys(obj.data).length>84) return false;
+ for(const [day,row] of Object.entries(obj.data)){
+  if(!/^(?:[0-9]|1[01])-[0-6]$/.test(day)||!keys(row,['state','idea','end','note'])) return false;
+  for(const [k,v] of Object.entries(row)){
+   if(typeof v!=='string') return false;
+   if(k==='state'&&!states.includes(v)) return false;
+   if(k==='note'&&(v.length>2048||/[\u0000-\u001f]/.test(v))) return false;
+   if((k==='idea'||k==='end')&&v!==''&&
+      (v.length>16||!/^(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(v)||!Number.isFinite(Number(v)))) return false;
+  }
+ }
+ return true;
+}
+try{
+ const stored=localStorage.getItem(key);
+ if(stored!==null){
+  const obj=JSON.parse(stored);
+  if(!validateProgress(obj,false)) throw new Error();
+  ({data,week}=obj);
+ }
+}catch{blockSave=true;el('save').textContent='无法读取旧记录，已暂停自动保存'}
+const item=(i,d)=>data[i+'-'+d]||{};
+const ok=r=>r.state==='独立通过'&& Number(r.end)>0&&Number(r.end)<=45;
+function summary(){
+ let total=0,passed=0,fast=0;
+ plan.forEach((w,i)=>w.days.forEach((q,d)=>{if(q.id){const r=item(i,d);if(r.state&&r.state!==states[0])total++;if(r.state===states[1])passed++;if(i===week&&ok(r))fast++}}));
+ el('stats').textContent='已练 '+total+' / 60　·　独立通过 '+passed;
+ el('rate').textContent='本周新题 45 分钟内独立通过 '+fast+' / 5';
+}
+function save(){
+ if(!blockSave){
+  try{localStorage.setItem(key,JSON.stringify({week,data}));el('save').textContent='已保存到当前浏览器'}catch{el('save').textContent='未能保存，请导出记录'}
+ }
+ summary()
+}
+function show(){
+ el('weeks').replaceChildren();
+ plan.forEach((_,i)=>{const b=document.createElement('button');b.textContent='W'+String(i+1).padStart(2,'0');b.setAttribute('aria-current',i===week);b.onclick=()=>{week=i;save();show()};el('weeks').append(b)});
+ const w=plan[week];el('title').textContent='第 '+(week+1)+' 周　'+w.topic;el('focus').textContent=w.focus;
+ el('rows').replaceChildren();
+ w.days.forEach((q,d)=>{
+ const row=document.createElement('div');row.className='entry';
+ const intro=document.createElement('div');intro.className='activity';
+ const small=document.createElement('small');small.textContent='第 '+(d+1)+' 天　'+(d===6?'限时检验':q.id?'新题':'闭卷重做');intro.append(small);
+ if(q.id){const a=document.createElement('a');a.href='https://leetcode.cn/problems/'+q.url+'/';a.target='_blank';a.rel='noopener noreferrer';a.textContent=q.id+' · '+q.name;intro.append(a)}else intro.append(q.name);
+ row.append(intro);
+ for(const [k,caption] of [['state','结果'],['idea','有思路 / 分'],['end','通过 / 分'],['note','错因或重做题号']]){
+ const lab=document.createElement('label');lab.textContent=caption;
+ const inp=document.createElement(k==='state'?'select':'input');
+ if(k==='state'){states.forEach(s=>inp.add(new Option(s,s)))}else if(k==='note'){lab.className='note';inp.maxLength=2048;inp.placeholder='如漏判空数组'}else{inp.type='number';inp.min='0';inp.placeholder='—'}
+ inp.value=item(week,d)[k]||(k==='state'?states[0]:'');
+ inp.oninput=()=>{const id=week+'-'+d;const row={...data[id],[k]:inp.value};
+ if(!validateProgress({week,data:{[id]:row}},false)){inp.value=item(week,d)[k]||'';el('feedback').textContent='请输入非负的分钟数或有效备注。';return}
+ data[id]=row;el('feedback').textContent='';save()};
+ lab.append(inp);row.append(lab)
+ }
+ el('rows').append(row)
+ });summary()
+}
+let spent=0,start=null;
+function elapsed(){return spent+(start===null?0:Date.now()-start)}
+function tick(){
+ const sec=Math.max(0,3600-Math.floor(elapsed()/1000));
+ el('clock').textContent=[Math.floor(sec/60),sec%60].map(n=>String(n).padStart(2,'0')).join(':');
+ if(start!==null){el('phase').textContent=sec>3300?'读题，写出输入规模与边界':sec>1500?'独立编码，不看提示':sec>600?'自测、排错，限时检验继续独立完成':sec?'记录结果，复盘最费时的一步':'一小时结束，请保存记录';if(!sec){start=null;spent=3600000;el('go').disabled=true;el('go').textContent='结束'}}
+}
+el('go').onclick=()=>{if(start===null){start=Date.now();el('go').textContent='暂停'}else{spent=elapsed();start=null;el('go').textContent='继续';el('phase').textContent='已暂停'}tick()};
+el('reset').onclick=()=>{spent=0;start=null;el('go').disabled=false;el('go').textContent='开始';el('phase').textContent='准备好后开始下一次练习。';tick()};
+setInterval(tick,500);
+function download(content,type,extension){
+ const url=URL.createObjectURL(new Blob([content],{type:type+';charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='练习记录-'+Date.now()+extension;
+ a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)
+}
+el('backup').onclick=()=>download(JSON.stringify({version:1,week,data},null,2),'application/json','.json');
+el('restore').onclick=()=>el('file').click();
+el('file').onchange=async()=>{
+ const input=el('file'),file=input.files[0],status=el('feedback');
+ input.value='';
+ if(!file) return;
+ if(file.size>1048576){status.textContent='文件超过 1 MB，未导入。';return}
+ let obj;
+ try{
+  obj=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer()));
+  if(!validateProgress(obj,true)) throw new Error();
+ }catch{status.textContent='备份格式、版本或内容无效，原记录未变。';return}
+ const current=blockSave?'当前浏览器可能有无法读取的旧记录。':'当前已填写 '+Object.keys(data).length+' 天。';
+ if(!window.confirm(current+'\n要用备份中的 '+Object.keys(obj.data).length+' 天记录全部替换，并切换到第 '+(obj.week+1)+' 周吗？\n建议先备份，取消可保留现有记录。')){
+  status.textContent='已取消，原记录未变。';return
+ }
+ const next={week:obj.week,data:obj.data};
+ try{localStorage.setItem(key,JSON.stringify(next))}
+ catch{status.textContent='浏览器无法保存备份，导入取消，原记录未变。';return}
+ ({week,data}=next);blockSave=false;show();el('save').textContent='已保存到当前浏览器';
+ status.textContent='已恢复备份中的练习记录，计时状态保持不变。';
+};
+el('export').onclick=()=>{
+ const lines=['# C++ 个人练习记录',''];
+ plan.forEach((w,i)=>{lines.push('## 第 '+(i+1)+' 周 '+w.topic,'');w.days.forEach((q,d)=>{const r=item(i,d);lines.push('- 第 '+(d+1)+' 天 '+(q.id?'['+q.id+' '+q.name+'](https://leetcode.cn/problems/'+q.url+'/)' :q.name)+' ｜ '+(r.state||states[0])+' ｜ 有思路 '+(r.idea||'—')+' 分 ｜ 通过 '+(r.end||'—')+' 分 ｜ '+(r.note||''))});lines.push('')});
+ download(lines.join('\n'),'text/markdown','.md')
+};
+show()
+</script>
+</html>

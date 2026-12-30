@@ -1,0 +1,51 @@
+<toolSet name="LeetCode">
+  <tool name="LC1 Open" description="按编号新建或打开，不覆盖旧题" showInMainMenu="true" showInEditor="true" showInProject="true" showInSearchPopup="true" disabled="false" useConsole="false" showConsoleOnStdOut="false" showConsoleOnStdErr="true" synchronizeAfterRun="true">
+    <exec>
+      <option name="COMMAND" value="@PYTHON@" />
+      <option name="PARAMETERS" value="-I -X utf8 &quot;@SCRIPT@&quot; open &quot;$Prompt:LeetCode ID$&quot; --project &quot;$ProjectFileDir$&quot;" />
+      <option name="WORKING_DIRECTORY" value="@ROOT@" />
+    </exec>
+  </tool>
+  <tool name="LC2 Test" description="只编译、测试当前题，显示差异" showInMainMenu="true" showInEditor="true" showInProject="true" showInSearchPopup="true" disabled="false" useConsole="true" showConsoleOnStdOut="false" showConsoleOnStdErr="true" synchronizeAfterRun="true">
+    <exec>
+      <option name="COMMAND" value="@PYTHON@" />
+      <option name="PARAMETERS" value="-I -X utf8 &quot;@SCRIPT@&quot; test &quot;$FilePath$&quot; --project &quot;$ProjectFileDir$&quot;" />
+      <option name="WORKING_DIRECTORY" value="@ROOT@" />
+    </exec>
+  </tool>
+  <tool name="LC3 Switch" description="在当前题的解法与测试之间切换" showInMainMenu="true" showInEditor="true" showInProject="true" showInSearchPopup="true" disabled="false" useConsole="false" showConsoleOnStdOut="false" showConsoleOnStdErr="true" synchronizeAfterRun="true">
+    <exec>
+      <option name="COMMAND" value="@PYTHON@" />
+      <option name="PARAMETERS" value="-I -X utf8 &quot;@SCRIPT@&quot; pair &quot;$FilePath$&quot; --project &quot;$ProjectFileDir$&quot;" />
+      <option name="WORKING_DIRECTORY" value="@ROOT@" />
+    </exec>
+  </tool>
+  <tool name="LC4 Copy" description="仅复制当前题 solution.hpp，不提交" showInMainMenu="true" showInEditor="true" showInProject="true" showInSearchPopup="true" disabled="false" useConsole="false" showConsoleOnStdOut="false" showConsoleOnStdErr="true" synchronizeAfterRun="true">
+    <exec>
+      <option name="COMMAND" value="@PYTHON@" />
+      <option name="PARAMETERS" value="-I -X utf8 &quot;@SCRIPT@&quot; copy &quot;$FilePath$&quot; --project &quot;$ProjectFileDir$&quot;" />
+      <option name="WORKING_DIRECTORY" value="@ROOT@" />
+    </exec>
+  </tool>
+  <tool name="LC5 Focus" description="将 lc_focus 指向当前题，按 Shift+F9 调试" showInMainMenu="true" showInEditor="true" showInProject="true" showInSearchPopup="true" disabled="false" useConsole="false" showConsoleOnStdOut="false" showConsoleOnStdErr="true" synchronizeAfterRun="true">
+    <exec>
+      <option name="COMMAND" value="@PYTHON@" />
+      <option name="PARAMETERS" value="-I -X utf8 &quot;@SCRIPT@&quot; focus &quot;$FilePath$&quot; --project &quot;$ProjectFileDir$&quot;" />
+      <option name="WORKING_DIRECTORY" value="@ROOT@" />
+    </exec>
+  </tool>
+  <tool name="LC6 Plan" description="打开本地备考手册" showInMainMenu="true" showInEditor="true" showInProject="true" showInSearchPopup="true" disabled="false" useConsole="false" showConsoleOnStdOut="false" showConsoleOnStdErr="true" synchronizeAfterRun="true">
+    <exec>
+      <option name="COMMAND" value="@PYTHON@" />
+      <option name="PARAMETERS" value="-I -X utf8 &quot;@SCRIPT@&quot; plan --project &quot;$ProjectFileDir$&quot;" />
+      <option name="WORKING_DIRECTORY" value="@ROOT@" />
+    </exec>
+  </tool>
+  <tool name="LC7 Strict" description="Strict 单题检查和测试，保留普通测试配置" showInMainMenu="true" showInEditor="true" showInProject="true" showInSearchPopup="true" disabled="false" useConsole="true" showConsoleOnStdOut="true" showConsoleOnStdErr="true" synchronizeAfterRun="true">
+    <exec>
+      <option name="COMMAND" value="@PYTHON@" />
+      <option name="PARAMETERS" value="-I -X utf8 &quot;@SCRIPT@&quot; strict &quot;$FilePath$&quot; --project &quot;$ProjectFileDir$&quot;" />
+      <option name="WORKING_DIRECTORY" value="@ROOT@" />
+    </exec>
+  </tool>
+</toolSet>
